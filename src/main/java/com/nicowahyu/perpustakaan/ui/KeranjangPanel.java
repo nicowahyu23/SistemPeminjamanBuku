@@ -8,6 +8,7 @@ import com.nicowahyu.perpustakaan.service.KeranjangService;
 import com.nicowahyu.perpustakaan.service.NotaService;
 import com.nicowahyu.perpustakaan.service.PeminjamanService;
 import com.nicowahyu.perpustakaan.util.RupiahFormatter;
+import com.nicowahyu.perpustakaan.util.UiUtils;
 
 import javax.swing.AbstractCellEditor;
 import javax.swing.BorderFactory;
@@ -156,15 +157,11 @@ public class KeranjangPanel extends JPanel {
 
         JPanel actions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
         JButton pinjam = new JButton("Pinjam Sekarang");
-        pinjam.setBackground(new Color(0x28A745));
-        pinjam.setForeground(Color.WHITE);
-        pinjam.setFocusPainted(false);
+        UiUtils.primaryButton(pinjam, new Color(0x28A745));
         pinjam.addActionListener(e -> doCheckout());
 
         JButton kosong = new JButton("Kosongkan Keranjang");
-        kosong.setBackground(new Color(0xDC3545));
-        kosong.setForeground(Color.WHITE);
-        kosong.setFocusPainted(false);
+        UiUtils.primaryButton(kosong, new Color(0xDC3545));
         kosong.addActionListener(e -> doKosongkan());
 
         actions.add(pinjam);
@@ -392,9 +389,7 @@ public class KeranjangPanel extends JPanel {
 
         private JButton makeButton() {
             JButton b = new JButton("\uD83D\uDDD1");
-            b.setBackground(new Color(0xDC3545));
-            b.setForeground(Color.WHITE);
-            b.setFocusPainted(false);
+            UiUtils.primaryButton(b, new Color(0xDC3545));
             b.setBorder(BorderFactory.createEmptyBorder(2, 6, 2, 6));
             return b;
         }

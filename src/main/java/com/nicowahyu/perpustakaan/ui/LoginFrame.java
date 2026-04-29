@@ -5,6 +5,7 @@ import com.nicowahyu.perpustakaan.service.AuthService;
 import com.nicowahyu.perpustakaan.service.KatalogService;
 import com.nicowahyu.perpustakaan.service.KeranjangService;
 import com.nicowahyu.perpustakaan.service.PeminjamanService;
+import com.nicowahyu.perpustakaan.util.UiUtils;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
@@ -97,9 +98,7 @@ public class LoginFrame extends JFrame {
         form.add(passwordField, gbc);
 
         JButton loginBtn = new JButton("Login");
-        loginBtn.setBackground(new Color(0x28A745));
-        loginBtn.setForeground(Color.WHITE);
-        loginBtn.setFocusPainted(false);
+        UiUtils.primaryButton(loginBtn, new Color(0x28A745));
         loginBtn.addActionListener(e -> doLogin());
 
         gbc.gridx = 0; gbc.gridy = 2;

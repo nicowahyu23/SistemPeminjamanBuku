@@ -6,6 +6,7 @@ import com.nicowahyu.perpustakaan.model.Keranjang;
 import com.nicowahyu.perpustakaan.model.Peminjaman;
 import com.nicowahyu.perpustakaan.model.User;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -46,6 +47,21 @@ public class PeminjamanService {
         riwayat.add(p);
         keranjang.kosongkan();
         return p;
+    }
+
+    /**
+     * Kembalikan semua buku pada satu transaksi peminjaman. Stok buku
+     * direstore (+1 per buku) dan transaksi ditandai dikembalikan.
+     */
+    public void kembalikan(Peminjaman peminjaman) {
+        if (peminjaman.isDikembalikan()) {
+            throw new IllegalStateException(
+                "Transaksi " + peminjaman.getId() + " sudah dikembalikan");
+        }
+        for (ItemKeranjang item : peminjaman.getItems()) {
+            item.getBuku().tambahStok(1);
+        }
+        peminjaman.tandaiDikembalikan(LocalDateTime.now());
     }
 
     public List<Peminjaman> riwayatSemua() {

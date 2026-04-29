@@ -70,9 +70,7 @@ public class AdminBukuPanel extends JPanel {
 
     private JButton btn(String text, Color bg) {
         JButton b = new JButton(text);
-        b.setBackground(bg);
-        b.setForeground(Color.WHITE);
-        b.setFocusPainted(false);
+        com.nicowahyu.perpustakaan.util.UiUtils.primaryButton(b, bg);
         return b;
     }
 

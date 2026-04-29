@@ -18,6 +18,7 @@ import javax.swing.SwingConstants;
 import javax.swing.WindowConstants;
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -51,25 +52,36 @@ public class MainFrame extends JFrame {
 
         KatalogPanel katalogPanel = new KatalogPanel(katalogService,
             keranjangService.getKeranjang(user), cartBadge::refresh);
-        RiwayatPanel riwayatPanel = new RiwayatPanel(user, peminjamanService);
+
+        // Riwayat untuk member: refresh katalog ketika kembalikan buku.
+        RiwayatPanel riwayatPanel = new RiwayatPanel(user, peminjamanService,
+            katalogPanel::reload);
 
         JTabbedPane tabs = new JTabbedPane();
         tabs.addTab("Katalog Buku", katalogPanel);
         tabs.addTab("Keranjang Booking", keranjangPanel);
         tabs.addTab("Riwayat Peminjaman", riwayatPanel);
 
+        RiwayatPanel adminRiwayatPanel = null;
         if (user.getRole() == Role.ADMIN) {
             tabs.addTab("Kelola Buku (Admin)",
                 new AdminBukuPanel(katalogService, katalogPanel::reload));
-            tabs.addTab("Semua Riwayat (Admin)",
-                new RiwayatPanel(null, peminjamanService));
+            adminRiwayatPanel = new RiwayatPanel(null, peminjamanService,
+                katalogPanel::reload);
+            tabs.addTab("Semua Riwayat (Admin)", adminRiwayatPanel);
         }
+        final RiwayatPanel adminRiwayatRef = adminRiwayatPanel;
 
         tabs.addChangeListener(e -> {
-            if (tabs.getSelectedComponent() == keranjangPanel) {
+            Component selected = tabs.getSelectedComponent();
+            if (selected == keranjangPanel) {
                 keranjangPanel.reload();
-            } else if (tabs.getSelectedComponent() == riwayatPanel) {
+            } else if (selected == riwayatPanel) {
                 riwayatPanel.reload();
+            } else if (selected == adminRiwayatRef && adminRiwayatRef != null) {
+                adminRiwayatRef.reload();
+            } else if (selected == katalogPanel) {
+                katalogPanel.reload();
             }
         });
 

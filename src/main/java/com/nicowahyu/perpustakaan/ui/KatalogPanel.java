@@ -4,6 +4,7 @@ import com.nicowahyu.perpustakaan.model.Buku;
 import com.nicowahyu.perpustakaan.model.Keranjang;
 import com.nicowahyu.perpustakaan.service.KatalogService;
 import com.nicowahyu.perpustakaan.util.RupiahFormatter;
+import com.nicowahyu.perpustakaan.util.UiUtils;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -104,9 +105,7 @@ public class KatalogPanel extends JPanel {
     private JPanel buildBottom() {
         JPanel p = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         JButton add = new JButton("Tambah ke Keranjang");
-        add.setBackground(new Color(0x2D7DD2));
-        add.setForeground(Color.WHITE);
-        add.setFocusPainted(false);
+        UiUtils.primaryButton(add, new Color(0x2D7DD2));
         add.addActionListener(e -> tambahKeKeranjang());
         p.add(add);
         return p;

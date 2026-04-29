@@ -7,6 +7,9 @@ import java.util.Objects;
 
 /**
  * Catatan transaksi peminjaman yang sudah ter-checkout dari keranjang.
+ *
+ * <p>Field {@code dikembalikan} dan {@code waktuKembali} di-set saat user
+ * mengembalikan buku-buku transaksi ini.
  */
 public class Peminjaman {
     private final String id;
@@ -14,6 +17,9 @@ public class Peminjaman {
     private final List<ItemKeranjang> items;
     private final LocalDateTime waktuPinjam;
     private final long totalBiaya;
+
+    private boolean dikembalikan;
+    private LocalDateTime waktuKembali;
 
     public Peminjaman(String id, User peminjam, List<ItemKeranjang> items) {
         this.id = Objects.requireNonNull(id);
@@ -45,5 +51,26 @@ public class Peminjaman {
 
     public int jumlahBuku() {
         return items.size();
+    }
+
+    public boolean isDikembalikan() {
+        return dikembalikan;
+    }
+
+    public LocalDateTime getWaktuKembali() {
+        return waktuKembali;
+    }
+
+    /** Tandai transaksi ini sebagai sudah dikembalikan pada {@code waktu}. */
+    public void tandaiDikembalikan(LocalDateTime waktu) {
+        if (dikembalikan) {
+            throw new IllegalStateException("Peminjaman sudah dikembalikan");
+        }
+        this.dikembalikan = true;
+        this.waktuKembali = Objects.requireNonNull(waktu);
+    }
+
+    public String statusLabel() {
+        return dikembalikan ? "Dikembalikan" : "Aktif";
     }
 }
