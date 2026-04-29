@@ -5,12 +5,14 @@ import com.nicowahyu.perpustakaan.model.Keranjang;
 import com.nicowahyu.perpustakaan.model.Peminjaman;
 import com.nicowahyu.perpustakaan.model.User;
 import com.nicowahyu.perpustakaan.service.KeranjangService;
+import com.nicowahyu.perpustakaan.service.NotaService;
 import com.nicowahyu.perpustakaan.service.PeminjamanService;
 import com.nicowahyu.perpustakaan.util.RupiahFormatter;
 
 import javax.swing.AbstractCellEditor;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
+import javax.swing.JFileChooser;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -20,6 +22,7 @@ import javax.swing.JTable;
 import javax.swing.SpinnerNumberModel;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
+import javax.swing.filechooser.FileNameExtensionFilter;
 import javax.swing.table.AbstractTableModel;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.TableCellEditor;
@@ -34,6 +37,8 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.Insets;
+import java.io.File;
+import java.io.IOException;
 import java.util.EventObject;
 
 /**
@@ -46,6 +51,7 @@ public class KeranjangPanel extends JPanel {
     private final KeranjangService keranjangService;
     private final PeminjamanService peminjamanService;
     private final Runnable onKeranjangChanged;
+    private final NotaService notaService = new NotaService();
 
     private final KeranjangTableModel mainModel = new KeranjangTableModel();
     private final SidebarTableModel sideModel = new SidebarTableModel();
@@ -224,14 +230,54 @@ public class KeranjangPanel extends JPanel {
         }
         try {
             Peminjaman p = peminjamanService.checkout(user, k);
-            JOptionPane.showMessageDialog(this,
-                "Peminjaman berhasil!\nNo. Transaksi: " + p.getId()
-                    + "\nTotal: " + RupiahFormatter.format(p.getTotalBiaya()),
-                "Sukses", JOptionPane.INFORMATION_MESSAGE);
             reload();
+            simpanNotaPdf(p);
         } catch (RuntimeException ex) {
             JOptionPane.showMessageDialog(this, ex.getMessage(),
                 "Gagal", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void simpanNotaPdf(Peminjaman p) {
+        String defaultName = "Nota-" + p.getId() + ".pdf";
+        JFileChooser chooser = new JFileChooser();
+        chooser.setDialogTitle("Simpan Nota Peminjaman (PDF)");
+        chooser.setSelectedFile(new File(defaultName));
+        chooser.setFileFilter(new FileNameExtensionFilter("PDF (*.pdf)", "pdf"));
+        int res = chooser.showSaveDialog(this);
+        if (res != JFileChooser.APPROVE_OPTION) {
+            JOptionPane.showMessageDialog(this,
+                "Peminjaman berhasil!\nNo. Transaksi: " + p.getId()
+                    + "\nTotal: " + RupiahFormatter.format(p.getTotalBiaya())
+                    + "\n\n(Nota PDF tidak disimpan.)",
+                "Sukses", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        File target = chooser.getSelectedFile();
+        if (!target.getName().toLowerCase().endsWith(".pdf")) {
+            target = new File(target.getParentFile(), target.getName() + ".pdf");
+        }
+        try {
+            notaService.writeNota(p, target);
+            int open = JOptionPane.showConfirmDialog(this,
+                "Peminjaman berhasil!\nNo. Transaksi: " + p.getId()
+                    + "\nTotal: " + RupiahFormatter.format(p.getTotalBiaya())
+                    + "\n\nNota tersimpan di:\n" + target.getAbsolutePath()
+                    + "\n\nBuka file sekarang?",
+                "Sukses", JOptionPane.YES_NO_OPTION,
+                JOptionPane.INFORMATION_MESSAGE);
+            if (open == JOptionPane.YES_OPTION && java.awt.Desktop.isDesktopSupported()) {
+                try {
+                    java.awt.Desktop.getDesktop().open(target);
+                } catch (IOException | UnsupportedOperationException ignored) {
+                    // Beberapa platform tidak support; abaikan.
+                }
+            }
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(this,
+                "Peminjaman berhasil, tetapi gagal menulis nota PDF:\n"
+                    + ex.getMessage(),
+                "Sebagian Sukses", JOptionPane.WARNING_MESSAGE);
         }
     }
 

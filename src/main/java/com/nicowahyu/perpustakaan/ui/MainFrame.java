@@ -90,17 +90,7 @@ public class MainFrame extends JFrame {
         left.setOpaque(false);
         left.setLayout(new BoxLayout(left, BoxLayout.X_AXIS));
         JLabel home = navItem("Home", true);
-        JLabel link = navItem("Link", false);
-        JLabel kategori = navItem("Kategori ▾", false);
-        JLabel disabled = navItem("Disabled", false);
-        disabled.setEnabled(false);
         left.add(home);
-        left.add(Box.createHorizontalStrut(20));
-        left.add(link);
-        left.add(Box.createHorizontalStrut(20));
-        left.add(kategori);
-        left.add(Box.createHorizontalStrut(20));
-        left.add(disabled);
 
         JPanel right = new JPanel();
         right.setOpaque(false);
