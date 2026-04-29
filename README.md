@@ -11,6 +11,7 @@ denda.
   - `admin` / `admin123` — dapat mengelola katalog buku (CRUD).
   - `member` / `member123` — dapat browse katalog, menambahkan ke keranjang
     booking, dan melakukan peminjaman.
+
 - **Katalog Buku**: daftar buku beserta stok dan biaya/hari.
 - **Keranjang Booking**: tambah buku, ubah masa pinjam, hapus item, hitung total
   biaya otomatis. Ada tombol *Pinjam Sekarang* dan *Kosongkan Keranjang*.
@@ -64,7 +65,6 @@ Aplikasi membuka jendela login. Gunakan kredensial di atas untuk masuk.
 |----------|------------|--------|
 | admin    | admin123   | ADMIN  |
 | member   | member123  | MEMBER |
-| nico     | nico123    | MEMBER |
 
 ## Catatan Desain OOP
 

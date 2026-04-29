@@ -17,7 +17,6 @@ public class AuthService {
     public AuthService() {
         users.add(new User("U-001", "admin", "admin123", "Administrator", Role.ADMIN));
         users.add(new User("U-002", "member", "member123", "Member Demo", Role.MEMBER));
-        users.add(new User("U-003", "nico", "nico123", "Nico Wahyu", Role.MEMBER));
     }
 
     public Optional<User> login(String username, String password) {

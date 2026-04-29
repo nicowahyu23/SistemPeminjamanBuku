@@ -110,7 +110,7 @@ public class LoginFrame extends JFrame {
         gbc.gridy = 3;
         JLabel hint = new JLabel(
             "<html><body style='color:#777;font-size:10px;'>"
-            + "Akun: <b>admin</b>/admin123, <b>member</b>/member123, <b>nico</b>/nico123"
+            + "Akun: <b>admin</b>/admin123, <b>member</b>/member123"
             + "</body></html>");
         hint.setHorizontalAlignment(SwingConstants.CENTER);
         form.add(hint, gbc);

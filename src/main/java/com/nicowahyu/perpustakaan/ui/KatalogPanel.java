@@ -10,10 +10,8 @@ import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.JSpinner;
 import javax.swing.JTable;
 import javax.swing.JTextField;
-import javax.swing.SpinnerNumberModel;
 import javax.swing.SwingConstants;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
@@ -135,14 +133,27 @@ public class KatalogPanel extends JPanel {
                 "Sudah di Keranjang", JOptionPane.INFORMATION_MESSAGE);
             return;
         }
-        JSpinner spinner = new JSpinner(new SpinnerNumberModel(1, 1, 30, 1));
-        int ok = JOptionPane.showConfirmDialog(this, spinner,
-            "Masa pinjam (hari) untuk \"" + buku.getJudul() + "\"",
-            JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
-        if (ok != JOptionPane.OK_OPTION) {
+        String input = JOptionPane.showInputDialog(this,
+            "Masa pinjam (hari, 1 - 30) untuk \"" + buku.getJudul() + "\":",
+            "1");
+        if (input == null) {
             return;
         }
-        int hari = (Integer) spinner.getValue();
+        int hari;
+        try {
+            hari = Integer.parseInt(input.trim());
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this,
+                "Masa pinjam harus berupa angka.",
+                "Input tidak valid", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        if (hari < 1 || hari > 30) {
+            JOptionPane.showMessageDialog(this,
+                "Masa pinjam harus antara 1 sampai 30 hari.",
+                "Input tidak valid", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
         keranjang.tambah(buku, hari);
         if (onKeranjangChanged != null) {
             onKeranjangChanged.run();
